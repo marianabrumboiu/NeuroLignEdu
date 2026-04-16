@@ -1,0 +1,389 @@
+<html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroLignEdu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f6fb;
+      color: #222;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cfd6e4;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .primary {
+      background: #2f6fed;
+      color: white;
+    }
+    .secondary {
+      background: #eef2ff;
+      color: #2f3c7a;
+    }
+    .danger {
+      background: #e74c3c;
+      color: white;
+    }
+    .result {
+      background: #f7faff;
+      border-left: 5px solid #2f6fed;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: white;
+    }
+    th, td {
+      border-bottom: 1px solid #e6eaf2;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    th {
+      background: #f8f9fc;
+    }
+    .small {
+      font-size: 13px;
+      color: #5d6b86;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #eef2ff;
+      color: #2f3c7a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>NeuroLignEdu</h1>
+    <p class="small">Aplicație pentru jurnal emoțional + calcul IAE în activități educaționale.</p>
+
+    <div class="card">
+      <h2>Date elev și activitate</h2>
+      <div class="grid">
+        <div>
+          <label for="elev">Cod elev / nume</label>
+          <input id="elev" type="text" placeholder="ex. E1 sau Andrei" />
+        </div>
+        <div>
+          <label for="activitate">Activitate</label>
+          <select id="activitate">
+            <option value="Lecție clasică">Lecție clasică</option>
+            <option value="Lecție interactivă">Lecție interactivă</option>
+            <option value="Quiz">Quiz</option>
+            <option value="Test">Test</option>
+            <option value="Exercițiu">Exercițiu</option>
+            <option value="Video educațional">Video educațional</option>
+          </select>
+        </div>
+        <div>
+          <label for="emotie">Emoție</label>
+          <select id="emotie">
+            <option value="Interes">Interes</option>
+            <option value="Curiozitate">Curiozitate</option>
+            <option value="Bucurie">Bucurie</option>
+            <option value="Neutru">Neutru</option>
+            <option value="Plictiseală">Plictiseală</option>
+            <option value="Stres">Stres</option>
+            <option value="Anxietate">Anxietate</option>
+            <option value="Frustrare">Frustrare</option>
+          </select>
+        </div>
+        <div>
+          <label for="interes">Interes perceput (1-5)</label>
+          <input id="interes" type="number" min="1" max="5" value="3" />
+        </div>
+        <div>
+          <label for="dificultate">Dificultate percepută (1-5)</label>
+          <input id="dificultate" type="number" min="1" max="5" value="3" />
+        </div>
+        <div>
+          <label for="timp">Timp stimul (secunde)</label>
+          <input id="timp" type="number" min="1" value="10" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Date fiziologice</h2>
+      <div class="grid">
+        <div>
+          <label for="pulsInitial">Puls inițial</label>
+          <input id="pulsInitial" type="number" min="0" placeholder="ex. 72" />
+        </div>
+        <div>
+          <label for="pulsActivitate">Puls în activitate</label>
+          <input id="pulsActivitate" type="number" min="0" placeholder="ex. 90" />
+        </div>
+        <div>
+          <label for="tempInitial">Temperatură inițială</label>
+          <input id="tempInitial" type="number" step="0.1" placeholder="ex. 36.5" />
+        </div>
+        <div>
+          <label for="tempActivitate">Temperatură în activitate</label>
+          <input id="tempActivitate" type="number" step="0.1" placeholder="ex. 37.0" />
+        </div>
+      </div>
+      <p class="small">Dacă nu ai termometru pentru măsurarea temperaturii, lasă câmpurile goale. Aplicația calculează o variantă simplificată pe baza pulsului.</p>
+    </div>
+
+    <div class="card">
+      <h2>Comentariu elev</h2>
+      <label for="comentariu">Observații</label>
+      <textarea id="comentariu" placeholder="ex. Mi-a plăcut jocul, dar unele cerințe au fost grele."></textarea>
+      <div class="grid" style="margin-top:10px;">
+        <button class="primary" onclick="proceseazaDate()">Calculează IAE și salvează</button>
+        <button class="secondary" onclick="incarcaExemplu()">Încarcă exemplu</button>
+        <button class="danger" onclick="stergeIstoric()">Șterge istoric</button>
+      </div>
+      <div id="rezultat"></div>
+    </div>
+
+    <div class="card">
+      <h2>Istoric observații</h2>
+      <div id="sumar" class="small"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Elev</th>
+            <th>Activitate</th>
+            <th>Emoție</th>
+            <th>IAE</th>
+            <th>Nivel</th>
+            <th>Interpretare</th>
+          </tr>
+        </thead>
+        <tbody id="tabelIstoric"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function calculeazaIAE(pulsInitial, pulsActivitate, tempInitial, tempActivitate, timp) {
+      const deltaPuls = pulsActivitate - pulsInitial;
+      const deltaPulsNorm = deltaPuls / 40;
+
+      const areTemperaturi = !isNaN(tempInitial) && !isNaN(tempActivitate);
+      if (areTemperaturi) {
+        const deltaTemp = tempActivitate - tempInitial;
+        const deltaTempNorm = deltaTemp / 1;
+        return Number((((0.7 * deltaPulsNorm) + (0.3 * deltaTempNorm)) / timp).toFixed(3));
+      }
+
+      return Number((((0.7 * deltaPulsNorm)) / timp).toFixed(3));
+    }
+
+    function interpreteazaIAE(iae) {
+      if (iae < 0.02) {
+        return {
+          nivel: 'foarte scăzut',
+          mesaj: 'reacție fiziologică minimă; posibil dezinteres sau activitate prea ușoară'
+        };
+      }
+      if (iae < 0.05) {
+        return {
+          nivel: 'scăzut',
+          mesaj: 'activare redusă; elevul percepe activitatea, dar implicarea este limitată'
+        };
+      }
+      if (iae < 0.1) {
+        return {
+          nivel: 'moderat',
+          mesaj: 'nivel bun de activare; posibilă implicare optimă în învățare'
+        };
+      }
+      if (iae < 0.2) {
+        return {
+          nivel: 'ridicat',
+          mesaj: 'activare intensă; posibilă implicare mare sau început de stres'
+        };
+      }
+      return {
+        nivel: 'foarte ridicat',
+        mesaj: 'reacție foarte puternică; verifică dacă activitatea produce suprastimulare sau anxietate'
+      };
+    }
+
+    function coreleazaEmotieCuIAE(emotie, iae) {
+      if (iae >= 0.05 && ['Bucurie', 'Curiozitate', 'Interes'].includes(emotie)) {
+        return 'implicare pozitivă';
+      }
+      if (iae >= 0.05 && ['Anxietate', 'Frustrare', 'Stres'].includes(emotie)) {
+        return 'activare mare asociată cu disconfort sau presiune';
+      }
+      if (iae < 0.03 && ['Plictiseală', 'Neutru'].includes(emotie)) {
+        return 'dezangajare sau stimulare insuficientă';
+      }
+      return 'interpretare mixtă; analizează și contextul activității';
+    }
+
+    function citesteValoare(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function proceseazaDate() {
+      const elev = citesteValoare('elev') || 'Anonim';
+      const activitate = citesteValoare('activitate');
+      const emotie = citesteValoare('emotie');
+      const interes = Number(citesteValoare('interes'));
+      const dificultate = Number(citesteValoare('dificultate'));
+      const timp = Number(citesteValoare('timp'));
+      const pulsInitial = Number(citesteValoare('pulsInitial'));
+      const pulsActivitate = Number(citesteValoare('pulsActivitate'));
+      const tempInitial = citesteValoare('tempInitial') === '' ? NaN : Number(citesteValoare('tempInitial'));
+      const tempActivitate = citesteValoare('tempActivitate') === '' ? NaN : Number(citesteValoare('tempActivitate'));
+      const comentariu = citesteValoare('comentariu');
+
+      if (!timp || isNaN(pulsInitial) || isNaN(pulsActivitate)) {
+        alert('Completează cel puțin: timp, puls inițial și puls în activitate.');
+        return;
+      }
+
+      const iae = calculeazaIAE(pulsInitial, pulsActivitate, tempInitial, tempActivitate, timp);
+      const interpretare = interpreteazaIAE(iae);
+      const corelare = coreleazaEmotieCuIAE(emotie, iae);
+
+      const inregistrare = {
+        elev,
+        activitate,
+        emotie,
+        interes,
+        dificultate,
+        timp,
+        pulsInitial,
+        pulsActivitate,
+        tempInitial: isNaN(tempInitial) ? null : tempInitial,
+        tempActivitate: isNaN(tempActivitate) ? null : tempActivitate,
+        comentariu,
+        iae,
+        nivelIAE: interpretare.nivel,
+        interpretare: interpretare.mesaj,
+        corelare,
+        data: new Date().toLocaleString('ro-RO')
+      };
+
+      const istoric = JSON.parse(localStorage.getItem('istoricNeuroMazeEdu') || '[]');
+      istoric.push(inregistrare);
+      localStorage.setItem('istoricNeuroMazeEdu', JSON.stringify(istoric));
+
+      document.getElementById('rezultat').innerHTML = `
+        <div class="result">
+          <p><span class="badge">IAE: ${iae}</span></p>
+          <p><strong>Nivel:</strong> ${interpretare.nivel}</p>
+          <p><strong>Interpretare:</strong> ${interpretare.mesaj}</p>
+          <p><strong>Corelare emoțională:</strong> ${corelare}</p>
+        </div>
+      `;
+
+      afiseazaIstoric();
+    }
+
+    function afiseazaIstoric() {
+      const istoric = JSON.parse(localStorage.getItem('istoricNeuroMazeEdu') || '[]');
+      const tbody = document.getElementById('tabelIstoric');
+      const sumar = document.getElementById('sumar');
+      tbody.innerHTML = '';
+
+      if (!istoric.length) {
+        sumar.textContent = 'Nu există încă înregistrări salvate.';
+        return;
+      }
+
+      const medie = (istoric.reduce((acc, item) => acc + Number(item.iae), 0) / istoric.length).toFixed(3);
+      sumar.textContent = `Număr înregistrări: ${istoric.length} | IAE mediu: ${medie}`;
+
+      istoric.slice().reverse().forEach(item => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.elev}</td>
+          <td>${item.activitate}</td>
+          <td>${item.emotie}</td>
+          <td>${item.iae}</td>
+          <td>${item.nivelIAE}</td>
+          <td>${item.corelare}<br><span class="small">${item.interpretare}</span></td>
+          <td>${item.data}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function stergeIstoric() {
+      localStorage.removeItem('istoricNeuroMazeEdu');
+      document.getElementById('rezultat').innerHTML = '';
+      afiseazaIstoric();
+    }
+function stergeIstoric() {
+if (!confirm('Sigur vrei să ștergi istoricul?')) return;
+localStorage.removeItem('istoricNeuroMazeEdu');
+document.getElementById('rezultat').innerHTML = '';
+afiseazaIstoric();
+}
+    function incarcaExemplu() {
+      document.getElementById('elev').value = 'E1';
+      document.getElementById('activitate').value = 'Lecție interactivă';
+      document.getElementById('emotie').value = 'Interes';
+      document.getElementById('interes').value = 4;
+      document.getElementById('dificultate').value = 3;
+      document.getElementById('timp').value = 10;
+      document.getElementById('pulsInitial').value = 72;
+      document.getElementById('pulsActivitate').value = 90;
+      document.getElementById('tempInitial').value = 36.5;
+      document.getElementById('tempActivitate').value = 37.0;
+      document.getElementById('comentariu').value = 'Mi-a plăcut activitatea și am fost atent.';
+    }
+
+    afiseazaIstoric();
+  </script>
+</body>
+</html>
